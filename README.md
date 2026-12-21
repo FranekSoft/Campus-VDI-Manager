@@ -33,15 +33,30 @@ Releases are on the [Releases](https://github.com/FranekSoft/Campus-VDI-Manager/
 | File | Content |
 |---|---|
 | `campusvdi-<version>.tar.gz` (+ `.sha256`) | offline installation bundle: portal images, configuration, documentation and all agent packages |
+| `campusvdi-online-<version>.tar.gz` | the same without the images: the server pulls them from the registry |
 | `prepare-ad.ps1` | Active Directory preparation script |
 | `campusvdi-connector-<version>-win-x64.msi` | CampusVDI Connector for Windows Server |
 | `campusvdi-storage-agent-windows-<version>-win-x64.msi` | read-only agent for a Windows file server: storage usage and free space |
 | `campusvdi-storage-agent-<version>-linux-x64.tar.gz` | storage agent for the CampusVDI storage server |
 | `campusvdi-storage-agent-<version>-container.tar.gz` | storage agent image for TrueNAS SCALE (Custom App) |
-| `README.md`, `THIRD-PARTY.md`, `PACKAGES.txt`, `SHA256SUMS.txt` | readme, third-party notices, package versions, checksums |
+| `README.md`, `THIRD-PARTY.md`, `PACKAGES.txt`, `IMAGES.txt`, `SHA256SUMS.txt` | readme, third-party notices, package and image versions, checksums |
 
-Every package has its own version, independent of the portal version. The portal server needs no internet access:
-everything is in the bundle.
+Every package has its own version, independent of the portal version. With the offline bundle the portal server needs
+no internet access: everything is in the bundle.
+
+### Container images
+
+The images are public, no account needed:
+
+```bash
+docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-api:<version>
+docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-worker:<version>
+docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-web:<version>
+docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-storage-agent:<agent version>
+```
+
+Install with the online bundle rather than from the images alone: it brings the compose file, the web application
+firewall rules and the scripts, and pulls every image by its digest.
 
 ## Installation in three steps
 

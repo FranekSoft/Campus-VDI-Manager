@@ -6,7 +6,7 @@ every release from the components actually built into it.
 
 ## Components with additional obligations
 
-- **nhibernate** 5.7.0 (LGPL-2.1-only): NHibernate is used unmodified as a separate, replaceable library (NHibernate.dll in the api and worker images, /app). You may replace it with a compatible build of your own. Its source code is available at https://github.com/nhibernate/nhibernate-core (tag of the version listed above). The licence text follows at the end of this file.
+- **nhibernate** 5.7.1 (LGPL-2.1-only): NHibernate is used unmodified as a separate, replaceable library (NHibernate.dll in the api and worker images, /app). You may replace it with a compatible build of your own. Its source code is available at https://github.com/nhibernate/nhibernate-core (tag of the version listed above). The licence text follows at the end of this file.
 - **remotion.linq.eagerfetching** 2.2.0 (LGPL-2.1-only): re-linq EagerFetching (used by NHibernate) is used unmodified as a separate, replaceable library (Remotion.Linq.EagerFetching.dll in the api and worker images). Its source code is available at https://github.com/re-motion/Relinq-EagerFetching. The licence text follows at the end of this file.
 - **wixtoolset.util.wixext** 5.0.2 (MS-RL): The WiX Toolset Util extension's custom actions are compiled into the Windows installers (MSI). They are used unmodified; their source code is available at https://github.com/wixtoolset/wix. The licence text follows at the end of this file.
 
@@ -20,11 +20,11 @@ each in the exact version listed in the image's package database).
 
 | Image | What | Main licence | Base system | Labels |
 |---|---|---|---|---|
-| `ghcr.io/franeksoft/campusvdi-storage-agent:0.1.6` | CampusVDI storage agent (this product) | see LICENSE | Ubuntu 24.04.5 LTS | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager |
-| `campusvdi-release/campusvdi-api:0.10.0` | CampusVDI Manager API (this product) | see LICENSE | Ubuntu 24.04.5 LTS | version: 24.04 |
-| `campusvdi-release/campusvdi-worker:0.10.0` | CampusVDI Manager worker (this product) | see LICENSE | Ubuntu 24.04.5 LTS | version: 24.04 |
-| `campusvdi-release/campusvdi-web:0.10.0` | CampusVDI Manager web console on nginx (this product) | see LICENSE; nginx BSD-2-Clause | Alpine Linux v3.24 | licenses: Apache-2.0, source: https://github.com/nginx/docker-nginx-unprivileged, version: 1.30.6-alpine |
-| `owasp/modsecurity-crs:4-nginx-alpine-202611271111` | nginx with ModSecurity v3 and the OWASP Core Rule Set | Apache-2.0 (ModSecurity, OWASP CRS), BSD-2-Clause (nginx) | Alpine Linux v3.24 | licenses: Apache-2.0, source: https://github.com/coreruleset/modsecurity-crs-docker, version: 1.30.8-alpine |
+| `ghcr.io/franeksoft/campus-vdi-manager/campusvdi-storage-agent:0.1.7` | not determined | MIT | Ubuntu 24.04.5 LTS | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager |
+| `campusvdi-release/campusvdi-api:0.11.1` | CampusVDI Manager API (this product) | see LICENSE | Ubuntu 24.04.5 LTS | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager, version: 0.11.1 |
+| `campusvdi-release/campusvdi-worker:0.11.1` | CampusVDI Manager worker (this product) | see LICENSE | Ubuntu 24.04.5 LTS | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager, version: 0.11.1 |
+| `campusvdi-release/campusvdi-web:0.11.1` | CampusVDI Manager web console on nginx (this product) | see LICENSE; nginx BSD-2-Clause | Alpine Linux v3.24 | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager, version: 0.11.1 |
+| `owasp/modsecurity-crs:4-nginx-alpine-202612181212` | nginx with ModSecurity v3 and the OWASP Core Rule Set | Apache-2.0 (ModSecurity, OWASP CRS), BSD-2-Clause (nginx) | Alpine Linux v3.24 | licenses: Apache-2.0, source: https://github.com/coreruleset/modsecurity-crs-docker, version: 1.30.9-alpine |
 | `postgres:18-alpine` | PostgreSQL database server | PostgreSQL | Alpine Linux v3.25 | none |
 
 ## .NET libraries (NuGet)
@@ -37,7 +37,7 @@ this file was generated, so libraries it pulls in indirectly are not listed for 
 | antlr3.runtime | 3.5.1 | BSD-3-Clause | https://github.com/antlr/antlrcs |
 | bouncycastle.cryptography | 2.7.0 | MIT | https://github.com/bcgit/bc-csharp |
 | csvhelper | 33.1.0 | MS-PL OR Apache-2.0 | https://github.com/JoshClose/CsvHelper |
-| dapper | 2.1.89 | Apache-2.0 | https://github.com/DapperLib/Dapper |
+| dapper | 2.1.100 | Apache-2.0 | https://github.com/DapperLib/Dapper |
 | fluentmigrator | 8.0.1 | Apache-2.0 | https://github.com/fluentmigrator/fluentmigrator.git |
 | fluentmigrator.abstractions | 8.0.1 | Apache-2.0 | https://github.com/fluentmigrator/fluentmigrator.git |
 | fluentmigrator.extensions.postgres | 8.0.1 | Apache-2.0 | https://github.com/fluentmigrator/fluentmigrator.git |
@@ -45,50 +45,50 @@ this file was generated, so libraries it pulls in indirectly are not listed for 
 | fluentmigrator.runner.postgres | 8.0.1 | Apache-2.0 | https://github.com/fluentmigrator/fluentmigrator.git |
 | fluentnhibernate | 3.5.0 | BSD-3-Clause | https://github.com/nhibernate/fluent-nhibernate |
 | iesi.collections | 4.1.1 | LicenseRef-Public-Domain-Iesi | https://github.com/nhibernate/iesi.collections |
-| mailkit | 4.18.1 | MIT | https://github.com/jstedfast/MailKit |
-| microsoft.aspnetcore.cryptography.internal | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.aspnetcore.dataprotection | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.aspnetcore.dataprotection.abstractions | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.bcl.cryptography | 9.0.18 | MIT | https://github.com/dotnet/runtime |
-| microsoft.data.sqlclient | 7.1.1 | MIT | https://github.com/dotnet/sqlclient |
-| microsoft.data.sqlclient.extensions.abstractions | 7.1.1 | MIT | https://github.com/dotnet/SqlClient |
-| microsoft.data.sqlclient.internal.logging | 7.1.1 | MIT | https://github.com/dotnet/SqlClient |
-| microsoft.data.sqlclient.sni.runtime | 7.1.0 | LicenseRef-Microsoft-SqlClient-SNI | https://aka.ms/sqlclientproject |
-| microsoft.extensions.caching.abstractions | 9.0.18 | MIT | https://github.com/dotnet/runtime |
-| microsoft.extensions.caching.memory | 9.0.18 | MIT | https://github.com/dotnet/runtime |
-| microsoft.extensions.configuration | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.configuration.abstractions | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.configuration.binder | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.configuration.commandline | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.configuration.environmentvariables | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.configuration.fileextensions | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.configuration.json | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.configuration.usersecrets | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.dependencyinjection | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.dependencyinjection.abstractions | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
+| mailkit | 4.18.2 | MIT | https://github.com/jstedfast/MailKit |
+| microsoft.aspnetcore.cryptography.internal | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.aspnetcore.dataprotection | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.aspnetcore.dataprotection.abstractions | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.bcl.cryptography | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.data.sqlclient | 7.1.2 | MIT | https://github.com/dotnet/sqlclient |
+| microsoft.data.sqlclient.extensions.abstractions | 7.1.2 | MIT | https://github.com/dotnet/SqlClient |
+| microsoft.data.sqlclient.internal.logging | 7.1.2 | MIT | https://github.com/dotnet/SqlClient |
+| microsoft.data.sqlclient.sni.runtime | 7.1.2 | LicenseRef-Microsoft-SqlClient-SNI | https://aka.ms/sqlclientproject |
+| microsoft.extensions.caching.abstractions | 9.0.21 | MIT | https://github.com/dotnet/runtime |
+| microsoft.extensions.caching.memory | 9.0.21 | MIT | https://github.com/dotnet/runtime |
+| microsoft.extensions.configuration | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.configuration.abstractions | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.configuration.binder | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.configuration.commandline | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.configuration.environmentvariables | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.configuration.fileextensions | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.configuration.json | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.configuration.usersecrets | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.dependencyinjection | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.dependencyinjection.abstractions | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
 | microsoft.extensions.dependencymodel | 10.0.0 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.diagnostics | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.diagnostics.abstractions | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.diagnostics.healthchecks | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.diagnostics.healthchecks.abstractions | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.fileproviders.abstractions | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.fileproviders.physical | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.filesystemglobbing | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.hosting | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.hosting.abstractions | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.hosting.windowsservices | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.http | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.logging | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.logging.abstractions | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.logging.configuration | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.logging.console | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.logging.debug | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.logging.eventlog | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.logging.eventsource | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.options | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.options.configurationextensions | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.extensions.primitives | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| microsoft.identity.client | 4.91.0 | MIT | https://github.com/AzureAD/microsoft-authentication-library-for-dotnet |
+| microsoft.extensions.diagnostics | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.diagnostics.abstractions | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.diagnostics.healthchecks | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.diagnostics.healthchecks.abstractions | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.fileproviders.abstractions | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.fileproviders.physical | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.filesystemglobbing | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.hosting | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.hosting.abstractions | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.hosting.windowsservices | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.http | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.logging | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.logging.abstractions | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.logging.configuration | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.logging.console | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.logging.debug | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.logging.eventlog | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.logging.eventsource | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.options | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.options.configurationextensions | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.extensions.primitives | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| microsoft.identity.client | 4.94.0 | MIT | https://github.com/AzureAD/microsoft-authentication-library-for-dotnet |
 | microsoft.identitymodel.abstractions | 8.16.0 | MIT | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | microsoft.identitymodel.jsonwebtokens | 8.16.0 | MIT | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | microsoft.identitymodel.logging | 8.16.0 | MIT | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
@@ -97,36 +97,36 @@ this file was generated, so libraries it pulls in indirectly are not listed for 
 | microsoft.identitymodel.tokens | 8.16.0 | MIT | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
 | microsoft.netcore.platforms | 1.0.1 | LicenseRef-Microsoft-.NET-Library | https://dot.net/ |
 | microsoft.sqlserver.server | 1.0.0 | MIT | https://github.com/dotnet/sqlclient |
-| mimekit | 4.18.1 | MIT | https://github.com/jstedfast/MimeKit |
+| mimekit | 4.18.2 | MIT | https://github.com/jstedfast/MimeKit |
 | netstandard.library | 1.6.0 | LicenseRef-Microsoft-.NET-Library | https://dot.net/ |
-| nhibernate | 5.7.0 | LGPL-2.1-only | https://github.com/fredericDelaporte/nhibernate-core |
-| npgsql | 10.0.3 | PostgreSQL | https://github.com/npgsql/npgsql |
+| nhibernate | 5.7.1 | LGPL-2.1-only | https://github.com/fredericDelaporte/nhibernate-core |
+| npgsql | 10.0.4 | PostgreSQL | https://github.com/npgsql/npgsql |
 | pdfsharp | 6.2.4 | MIT | https://github.com/empira/PDFsharp |
-| quartz | 4.5.1 | Apache-2.0 | https://github.com/quartznet/quartznet |
+| quartz | 4.9.2 | Apache-2.0 | https://github.com/quartznet/quartznet |
 | remotion.linq | 2.2.0 | Apache-2.0 | http://relinq.codeplex.com |
 | remotion.linq.eagerfetching | 2.2.0 | LGPL-2.1-only | https://github.com/re-motion/Relinq-EagerFetching/ |
-| scriban | 7.5.1 | BSD-2-Clause | https://github.com/scriban/scriban |
-| serilog | 4.3.0 | Apache-2.0 | https://github.com/serilog/serilog |
+| scriban | 7.6.1 | BSD-2-Clause | https://github.com/scriban/scriban |
+| serilog | 4.4.2 | Apache-2.0 | https://github.com/serilog/serilog |
 | serilog.aspnetcore | 10.0.0 | Apache-2.0 | https://github.com/serilog/serilog-aspnetcore |
 | serilog.enrichers.environment | 3.0.1 | Apache-2.0 | https://github.com/serilog/serilog-enrichers-environment |
 | serilog.extensions.hosting | 10.0.0 | Apache-2.0 | https://github.com/serilog/serilog-extensions-hosting |
 | serilog.extensions.logging | 10.0.0 | Apache-2.0 | https://github.com/serilog/serilog-extensions-logging |
-| serilog.formatting.compact | 3.0.0 | Apache-2.0 | https://github.com/serilog/serilog-formatting-compact |
+| serilog.formatting.compact | 3.1.0 | Apache-2.0 | https://github.com/serilog/serilog |
 | serilog.settings.configuration | 10.0.1 | Apache-2.0 | https://github.com/serilog/serilog-settings-configuration |
-| serilog.sinks.console | 6.1.1 | Apache-2.0 | https://github.com/serilog/serilog-sinks-console |
+| serilog.sinks.console | 6.1.2 | Apache-2.0 | https://github.com/serilog/serilog |
 | serilog.sinks.debug | 3.0.0 | Apache-2.0 | https://github.com/serilog/serilog-sinks-debug.git |
 | serilog.sinks.file | 7.0.0 | Apache-2.0 | https://github.com/serilog/serilog-sinks-file |
-| ssh.net | 2026.0.0 | MIT | https://github.com/sshnet/SSH.NET |
+| ssh.net | 2026.0.1 | MIT | https://github.com/sshnet/SSH.NET |
 | system.componentmodel.annotations | 5.0.0 | MIT | git://github.com/dotnet/runtime |
 | system.configuration.configurationmanager | 10.0.0 | MIT | https://github.com/dotnet/dotnet |
-| system.diagnostics.eventlog | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| system.directoryservices.protocols | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
+| system.diagnostics.eventlog | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| system.directoryservices.protocols | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
 | system.identitymodel.tokens.jwt | 8.16.0 | MIT | https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet |
-| system.security.cryptography.pkcs | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
+| system.security.cryptography.pkcs | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
 | system.security.cryptography.protecteddata | 10.0.0 | MIT | https://github.com/dotnet/dotnet |
-| system.security.cryptography.xml | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| system.serviceprocess.servicecontroller | 10.0.13 | MIT | https://github.com/dotnet/dotnet |
-| system.threading.ratelimiting | 9.0.18 | MIT | https://github.com/dotnet/runtime |
+| system.security.cryptography.xml | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| system.serviceprocess.servicecontroller | 10.0.16 | MIT | https://github.com/dotnet/dotnet |
+| system.threading.ratelimiting | 9.0.21 | MIT | https://github.com/dotnet/runtime |
 | system.valuetuple | 4.6.1 | MIT | https://github.com/dotnet/maintenance-packages |
 | wixtoolset.util.wixext | 5.0.2 | MS-RL | https://github.com/wixtoolset/wix |
 
@@ -134,19 +134,19 @@ this file was generated, so libraries it pulls in indirectly are not listed for 
 
 | Package | Version | Licence |
 |---|---|---|
-| @angular/cdk | 22.3.0 | MIT |
-| @angular/common | 22.3.0 | MIT |
-| @angular/compiler | 22.3.0 | MIT |
-| @angular/core | 22.3.0 | MIT |
-| @angular/forms | 22.3.0 | MIT |
-| @angular/material | 22.3.0 | MIT |
-| @angular/platform-browser | 22.3.0 | MIT |
-| @angular/router | 22.3.0 | MIT |
-| @ngx-translate/core | 18.1.0 | MIT |
-| @ngx-translate/http-loader | 18.1.0 | MIT |
+| @angular/cdk | 22.3.4 | MIT |
+| @angular/common | 22.3.4 | MIT |
+| @angular/compiler | 22.3.4 | MIT |
+| @angular/core | 22.3.4 | MIT |
+| @angular/forms | 22.3.4 | MIT |
+| @angular/material | 22.3.4 | MIT |
+| @angular/platform-browser | 22.3.4 | MIT |
+| @angular/router | 22.3.4 | MIT |
+| @ngx-translate/core | 18.2.0 | MIT |
+| @ngx-translate/http-loader | 18.2.0 | MIT |
 | @standard-schema/spec | 1.1.0 | MIT |
 | entities | 9.0.0 | BSD-2-Clause |
-| material-symbols | 0.49.0 | Apache-2.0 |
+| material-symbols | 0.51.0 | Apache-2.0 |
 | parse5 | 8.1.1 | MIT |
 | rxjs | 7.8.2 | Apache-2.0 |
 | tslib | 2.9.1 | 0BSD |

@@ -53,8 +53,10 @@ accounts stay untouched; reports (§10) only read them.
 | File | What it is |
 |---|---|
 | `campusvdi-<version>.tar.gz` (+ `.sha256`) | offline bundle: portal images, configuration, documentation and all agent packages |
+| `campusvdi-online-<version>.tar.gz` | online bundle: the same without the images; the server pulls them from GitHub Container Registry and Docker Hub |
 | `prepare-ad.ps1` | Active Directory preparation (step 1); the file name has no version so the download link below always works |
 | `README.md`, `THIRD-PARTY.md`, `PACKAGES.txt`, `SHA256SUMS.txt` | readme, third-party notices, list of packages with versions, checksums of all assets |
+| `IMAGES.txt` | container images of the release with their digests |
 | `campusvdi-connector-<version>-win-x64.msi` | CampusVDI Connector (Windows) |
 | `campusvdi-storage-agent-<version>-linux-x64.tar.gz` | storage agent for the CampusVDI storage server |
 | `campusvdi-storage-agent-<version>-container.tar.gz` | storage agent image for TrueNAS SCALE (Custom App) |
@@ -143,7 +145,7 @@ The account must not be a member of Domain Admins or any other privileged group.
 
 ### 3.1 Docker
 
-The bundle installs without internet access; only Docker itself comes from the internet:
+The offline bundle installs without internet access; only Docker itself comes from the internet:
 
 ```bash
 sudo apt-get update && sudo apt-get install -y ca-certificates curl python3
@@ -165,6 +167,12 @@ cp ~/answers.env .                # next to install.sh
 sudo ./install.sh --check         # verifies the bundle and the server, changes nothing
 sudo ./install.sh
 ```
+
+**Server with internet access:** take the small `campusvdi-online-<version>.tar.gz` instead (check it with
+`sha256sum --ignore-missing -c SHA256SUMS.txt`); it unpacks to the same directory and is installed with the same
+commands. `install.sh` pulls the images from `ghcr.io/franeksoft/campus-vdi-manager` and Docker Hub, no account needed,
+each by its SHA-256 digest. The server needs outbound HTTPS to `ghcr.io`, `pkg-containers.githubusercontent.com` and
+Docker Hub. Both bundles can also upgrade an installation made with the other one.
 
 `install.sh` reads `answers.env` next to it (another file: `--answers <file>`; `--no-answers` ignores it) and asks only
 for what is still missing:

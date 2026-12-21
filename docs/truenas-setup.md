@@ -298,16 +298,18 @@ e.g. `tank/apps/campusvdi-agent` (`chmod 700`) — it holds the agent's private 
 
 ### 12.1 Load the image (offline)
 
-The image comes with the bundle and the release as `campusvdi-storage-agent-<version>-container.tar.gz`; the portal also
+TrueNAS with internet access needs no preparation: the image is public and the app pulls it on its own. Go to §12.2.
+
+Without internet access, the image comes with the bundle and the release as `campusvdi-storage-agent-<version>-container.tar.gz`; the portal also
 offers it under **Agenci** (Agents) with its SHA-256. Copy it to TrueNAS and load it in *System → Shell*:
 
 ```bash
 sha256sum campusvdi-storage-agent-<version>-container.tar.gz   # compare with SHA256SUMS.txt or the portal
 sudo docker load -i campusvdi-storage-agent-<version>-container.tar.gz
-sudo docker image ls ghcr.io/franeksoft/campusvdi-storage-agent   # tag <version>
+sudo docker image ls ghcr.io/franeksoft/campus-vdi-manager/campusvdi-storage-agent   # tag <version>
 ```
 
-The loaded image is `ghcr.io/franeksoft/campusvdi-storage-agent:<version>`. With the image already present TrueNAS
+The loaded image is `ghcr.io/franeksoft/campus-vdi-manager/campusvdi-storage-agent:<version>`. With the image already present TrueNAS
 does not need to pull it from the registry.
 
 ### 12.2 Install the Custom App
@@ -319,7 +321,7 @@ does not need to pull it from the registry.
 2. **TrueNAS → Apps → Discover Apps → ⋮ → Install via YAML** (name e.g. `campusvdi-agent`). Paste
    `deploy/truenas/storage-agent-app.yaml` (in `/opt/campusvdi` on the portal server) and change the values marked
    `CHANGE`:
-   - `image:` — the tag of the image you loaded (`ghcr.io/franeksoft/campusvdi-storage-agent:<version>`),
+   - `image:` — the tag of the image you loaded (`ghcr.io/franeksoft/campus-vdi-manager/campusvdi-storage-agent:<version>`),
    - `CAMPUSVDI_AGENT__Agent__JoinCode` — the code from step 1,
    - `CAMPUSVDI_AGENT__Agent__HostName` — the name shown in the portal,
    - `CAMPUSVDI_AGENT__Storage__BasePath` and the mount paths — the data set with the folders, **the same path** inside
