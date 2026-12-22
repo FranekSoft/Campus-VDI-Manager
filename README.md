@@ -49,7 +49,7 @@ no internet access: everything is in the bundle.
 The images are public, no account needed:
 
 ```bash
-export VERSION=0.11.7
+export VERSION=0.11.8
 docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-api:$VERSION
 docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-worker:$VERSION
 docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-web:$VERSION
@@ -93,7 +93,7 @@ No `scp` on the Windows machine (Windows Server 2016)? WinSCP copies the same fi
 Then on the Linux server:
 
 ```bash
-export VERSION=0.11.7             # the release you copied
+export VERSION=0.11.8             # the release you copied
 sha256sum -c "campusvdi-$VERSION.tar.gz.sha256"
 tar xzf "campusvdi-$VERSION.tar.gz" && cd "campusvdi-$VERSION"
 cp ~/answers.env .                # next to campusvdi.sh
