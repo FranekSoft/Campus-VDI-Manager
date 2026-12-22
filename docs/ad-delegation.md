@@ -11,8 +11,8 @@ script; the same card is in the setup wizard, step *Connector AD*). You run it o
 steps: preview, apply, test (§3.2).
 
 `prepare-ad.ps1` (step 1 of the [deployment guide](deployment-guide.md)) creates the role groups and the service
-account but does **not** delegate anything — delegation always comes from the portal's script or the scripts in this
-document.
+account and, if you agree, grants the rights on the students' OU (step `delegate`, the same rules as below). Rights on
+groups, further OUs and cleanup always come from the portal's script or the scripts in this document.
 
 ## 1. What the connector does in AD and what it needs
 

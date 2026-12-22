@@ -49,9 +49,10 @@ no internet access: everything is in the bundle.
 The images are public, no account needed:
 
 ```bash
-docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-api:<version>
-docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-worker:<version>
-docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-web:<version>
+export VERSION=0.11.4
+docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-api:$VERSION
+docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-worker:$VERSION
+docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-web:$VERSION
 docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-storage-agent:<agent version>
 ```
 
@@ -72,25 +73,46 @@ Invoke-WebRequest https://github.com/FranekSoft/Campus-VDI-Manager/releases/late
 ```
 
 This creates the portal role groups and the connector's service account and writes `answers.env`.
+The script also offers to grant the connector account its rights on the students' OU (as a domain admin: it shows them
+first) and to write `cert.pfx` for the portal, from this computer's certificate store or self-signed for tests.
 
-**2. Install the portal** (Linux server; copy `answers.env` next to `install.sh`):
+**2. Install the portal.** On the same Windows machine, in the same folder, download the bundle and copy it with
+`answers.env` and the certificate to the Linux server:
+
+```powershell
+$Version = (Invoke-RestMethod https://api.github.com/repos/FranekSoft/Campus-VDI-Manager/releases/latest).tag_name.TrimStart('v')   # or a fixed release: '0.11.4'
+$Server  = 'admin@vdi-portal.example.edu'   # your SSH user on the portal server
+$Url     = "https://github.com/FranekSoft/Campus-VDI-Manager/releases/download/v$Version"
+$ProgressPreference = 'SilentlyContinue'
+Invoke-WebRequest "$Url/campusvdi-$Version.tar.gz" -OutFile "campusvdi-$Version.tar.gz"
+Invoke-WebRequest "$Url/campusvdi-$Version.tar.gz.sha256" -OutFile "campusvdi-$Version.tar.gz.sha256"
+scp "campusvdi-$Version.tar.gz" "campusvdi-$Version.tar.gz.sha256" answers.env cert.pfx "${Server}:"   # leave cert.pfx out if you have none
+```
+
+No `scp` on the Windows machine (Windows Server 2016)? WinSCP copies the same files.
+Then on the Linux server:
 
 ```bash
-sha256sum -c campusvdi-<version>.tar.gz.sha256
-tar xzf campusvdi-<version>.tar.gz && cd campusvdi-<version>
-cp ~/answers.env .
-sudo ./install.sh --check
+export VERSION=0.11.4             # the release you copied
+sha256sum -c "campusvdi-$VERSION.tar.gz.sha256"
+tar xzf "campusvdi-$VERSION.tar.gz" && cd "campusvdi-$VERSION"
+cp ~/answers.env .                # next to install.sh
+[ -f ~/cert.pfx ] && install -m 600 ~/cert.pfx .    # the certificate, if you have it
+sudo ./install.sh --check         # verifies the bundle and the server, changes nothing
 sudo ./install.sh
+rm -f cert.pfx ~/cert.pfx         # it holds the private key; the portal has its own copy now
 ```
 
 **3. Install the connector** (Windows server in the domain), with the join code from
 `/opt/campusvdi/connector-join-code.txt`:
 
 ```powershell
-msiexec /i campusvdi-connector-<version>-win-x64.msi /qn SERVICEUSER="EXAMPLE\gmsa-cvdi$" JOINCODE="<join code>"
+$Msi = (Get-Item .\campusvdi-connector-*-win-x64.msi | Select-Object -Last 1).Name     # the connector has its own version
+msiexec /i $Msi /qn SERVICEUSER='EXAMPLE\gmsa-cvdi$' JOINCODE='<join code>'
 ```
 
-Then download the AD delegation script from the portal, review it and run it on a domain controller. Upgrades:
+Rights on the students' OU not granted in step 1, and rights on the groups of your profiles: download the AD delegation
+script from the portal, review it and run it on a domain controller. Upgrades:
 `sudo ./upgrade.sh` from a newer bundle — it backs up the database first.
 
 ## Documentation

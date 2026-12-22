@@ -139,11 +139,11 @@ prefix — protection against formula injection in spreadsheets. The report **ne
 A4 page, dashed cutting lines: **8 sheets per page** (2 × 4) in one language, **6** (2 × 3) bilingual. Each sheet
 shows: the university name (setting **Horizon → Nazwa uczelni na kartkach**, `Horizon:OrganizationName`), first and
 last name, course (code and name), user name (`sAMAccountName`) and UPN, the initial password in a monospaced font
-with letter spacing (O/0 and l/1/I easy to tell apart), the server address (`Horizon:ClientUrl`; if empty, "the lecturer
-will give you the address"), the account's validity date, short sign-in instructions (including the password change at
+with letter spacing (O/0 and l/1/I easy to tell apart), the server address (`Horizon:ClientUrl`; if empty, "the university
+will provide the address"), the account's validity date, short sign-in instructions (including the password change at
 first sign-in when the profile enforces it) and the sentence "this sheet is single-use — change your password after
 signing in". An account whose password could not be decrypted (lost key ring) gets a sheet saying the password is
-unavailable and asking the student to request a reset from the lecturer.
+unavailable and asking the student to request a reset.
 
 Language (`lang`): `pl`, `en` or `plen` (Polish at the top, English below). Without the parameter — the default language
 of the course profile. The PDF is created in the server's memory; it is not written to disk or cached.

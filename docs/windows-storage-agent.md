@@ -107,6 +107,9 @@ an error in that run, and their folders are **not** marked as gone. Free-space m
 `volume.list`; a volume keeps the same identity as with the connector, so history and alerts continue after you switch
 the provider.
 
+A TrueNAS server can be read in the same report: connect a TrueNAS storage agent and turn on
+`StorageUsage:IncludeTrueNas` (no restart needed). The report shows the resource of every folder and totals per resource.
+
 The data stage of account cleanup (archive / delete) is **not available** with `WindowsAgent` — the agent only reads.
 For the data stage use `WindowsFileServer` (the connector).
 

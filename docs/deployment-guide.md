@@ -91,6 +91,8 @@ copy.
 | `groups` | the four portal role groups: Admin, Lecturer, Helpdesk, Auditor. Defaults `GG-CampusVDI-Admins`, `GG-CampusVDI-Lecturers`, `GG-CampusVDI-Helpdesk`, `GG-CampusVDI-Auditors`. A missing group is created, an existing one is reused untouched. Names are shown and you can change them | `-AdminGroup`, `-LecturerGroup`, `-HelpdeskGroup`, `-AuditorGroup`, `-GroupPrefix`, `-GroupPath` |
 | `account` | the connector's service account. **gMSA** is preferred: it needs a KDS root key, and the computer account of the connector host (`-ConnectorHost`) may retrieve the password. Alternatively a classic account with `-AccountType ServiceAccount`: you type the password at a prompt and it is never written to `answers.env`. An existing account is left as it is | `-ServiceAccount` (default `gmsa-cvdi`), `-AccountType`, `-ConnectorHost` |
 | `ous` | the OU for new student accounts, the inventory search bases (several allowed), the UPN suffix chosen from the domain's suffixes and, optionally, file-server roots for the storage-usage reports | `-StudentsOu`, `-SearchBase`, `-UpnSuffix`, `-FileServerRoot '\\fs01\Users$'` |
+| `delegate` | the connector account's rights on the students' OU: create and delete user accounts, reset passwords, write the account attributes. It shows them and asks; needs a user who may change permissions on that OU. With `-NonInteractive` it grants only when named in `-Steps` | `-Steps delegate` |
+| `certificate` | `cert.pfx` for the portal: exported from this computer's certificate store, or a temporary self-signed one (§3.4). You choose the password at a prompt; it is not written anywhere | `-CertificateSource Store`, `SelfSigned` or `Skip`, `-PfxFile` |
 | `answers` | writes `answers.env` for the installer (no secrets) | `-OutFile` |
 
 Other parameters: `-NonInteractive` takes the defaults and the parameters you gave without asking; `-DomainController`
@@ -127,8 +129,9 @@ The file uses single-quoted shell values and contains no secrets. It holds:
 | `CAMPUSVDI__Inventory__SearchBases` | OUs for the account inventory, separated by `;` |
 | `CAMPUSVDI__StorageUsage__Provider`, `CAMPUSVDI__StorageUsage__Roots` | `WindowsFileServer` and the UNC roots — only when you gave `-FileServerRoot` |
 
-At the end the script prints what it did and where the file is. It does **not** delegate permissions in AD: after
-the portal is installed, it generates a delegation script for exactly this installation (step 3).
+At the end the script prints what it did and where the file is. Rights on
+groups are **not** granted here: they depend on your provisioning profiles, so the portal generates a script for them
+later (§4.3).
 
 ### 2.3 gMSA on the connector host
 
@@ -158,14 +161,31 @@ sudo docker version
 
 ### 3.2 Install from the bundle
 
-Copy the bundle, its `.sha256` file and `answers.env` from step 1 to the server (e.g. with `scp`), then:
+On the Windows machine from step 1, in the folder with `answers.env`, download the bundle and copy everything to the
+server:
+
+```powershell
+$Version = (Invoke-RestMethod https://api.github.com/repos/FranekSoft/Campus-VDI-Manager/releases/latest).tag_name.TrimStart('v')   # or a fixed release: '0.11.4'
+$Server  = 'admin@vdi-portal.example.edu'   # your SSH user on the portal server
+$Url     = "https://github.com/FranekSoft/Campus-VDI-Manager/releases/download/v$Version"
+$ProgressPreference = 'SilentlyContinue'
+Invoke-WebRequest "$Url/campusvdi-$Version.tar.gz" -OutFile "campusvdi-$Version.tar.gz"
+Invoke-WebRequest "$Url/campusvdi-$Version.tar.gz.sha256" -OutFile "campusvdi-$Version.tar.gz.sha256"
+scp "campusvdi-$Version.tar.gz" "campusvdi-$Version.tar.gz.sha256" answers.env cert.pfx "${Server}:"   # leave cert.pfx out if you have none
+```
+
+No `scp` on the Windows machine (Windows Server 2016)? WinSCP copies the same files.
+Then on the server:
 
 ```bash
-sha256sum -c campusvdi-<version>.tar.gz.sha256
-tar xzf campusvdi-<version>.tar.gz && cd campusvdi-<version>
+export VERSION=0.11.4             # the release you copied
+sha256sum -c "campusvdi-$VERSION.tar.gz.sha256"
+tar xzf "campusvdi-$VERSION.tar.gz" && cd "campusvdi-$VERSION"
 cp ~/answers.env .                # next to install.sh
+[ -f ~/cert.pfx ] && install -m 600 ~/cert.pfx .    # the certificate, if you have it
 sudo ./install.sh --check         # verifies the bundle and the server, changes nothing
 sudo ./install.sh
+rm -f cert.pfx ~/cert.pfx         # it holds the private key; the portal has its own copy now
 ```
 
 **Server with internet access:** take the small `campusvdi-online-<version>.tar.gz` instead (check it with
@@ -179,13 +199,13 @@ for what is still missing:
 
 - the portal's DNS name,
 - the HTTPS and HTTP ports (default 443 and 80),
-- the certificate: **1** PFX file (the password is asked for and never stored), **2** PEM certificate + key + chain,
+- the certificate: **1** PFX file (`cert.pfx` next to `install.sh` is offered by itself; the password is asked for and never stored), **2** PEM certificate + key + chain,
   **3** a temporary self-signed certificate (replace it later, §3.4).
 
 **Unattended installation:** set environment variables and add `--unattended`, e.g.
 
 ```bash
-sudo CAMPUSVDI_TLS_PFX=/root/portal.pfx CAMPUSVDI_TLS_PFX_PASSWORD_FILE=/root/pfx.pass ./install.sh --unattended
+sudo CAMPUSVDI_TLS_PFX=/root/cert.pfx CAMPUSVDI_TLS_PFX_PASSWORD_FILE=/root/pfx.pass ./install.sh --unattended
 ```
 
 | Variable | Meaning |
@@ -233,12 +253,21 @@ directory provider **Connector** and the portal's public address, the role group
 
 ### 3.4 Certificate
 
+Three ways to get `cert.pfx` for the portal's name:
+
+- **`prepare-ad.ps1`** (§2.1, step `certificate`): `.\prepare-ad.ps1 -ServerName vdi-portal.example.edu -Steps certificate`
+  exports a certificate that is already in the computer's store with an exportable key (a wildcard certificate
+  works too), or makes a self-signed one plus `cert.cer` for the connector server.
+- **The university CA**: request a server certificate for the name from the PKI team, with an exportable key.
+- **PEM files**: give them to `install.sh` as they are, or join them:
+  `openssl pkcs12 -export -inkey portal.key -in portal.crt -certfile chain.pem -out cert.pfx`.
+
 Replace a temporary self-signed certificate as soon as you receive the real one (the script asks for the PFX
 password and checks the key, validity and name):
 
 ```bash
 cd /opt/campusvdi
-sudo ./deploy/scripts/import-cert.sh --pfx portal.pfx --host vdi-portal.example.edu
+sudo ./deploy/scripts/import-cert.sh --pfx cert.pfx --host vdi-portal.example.edu
 # PEM:  sudo ./deploy/scripts/import-cert.sh --cert portal.pem --key portal.key --chain intermediates.pem
 ```
 
@@ -262,8 +291,9 @@ needs the value fails with a clear message (e.g. creating an account without an 
 
 > **Without TrueNAS or a storage agent** (e.g. home folders on a Windows file server that the portal does not create):
 > outside demo mode an empty `Storage:Provider` means **SSH**, so home folders are "not configured" and the home-folder
-> step fails when an account is created. If the portal must not create folders, choose the provider **Fake** in the
-> *Katalogi* (Folders) step, save and restart the services.
+> step fails when an account is created. If the portal must not create folders, choose the provider **Brak**
+> (`None`) in the *Katalogi* (Folders) step, save and restart the services: account creation then skips the folder.
+> Do not use **Fake** (simulation) for this: it invents folders and their sizes.
 
 ## 4. Step 3 — connector and delegation (Windows)
 
@@ -308,6 +338,9 @@ Details: [connector-install.md](connector-install.md).
 Signing in and the reports only read the directory and need no delegation. Creating accounts, resetting passwords
 and changing group membership do.
 
+If `prepare-ad.ps1` already granted the rights on the students' OU (§2.1, step `delegate`), only the groups of your
+profiles and other OUs are left. Without them the portal cannot add accounts to those groups.
+
 1. In the portal open **Connectory**, click the connector and scroll to **Uprawnienia w AD** (AD permissions).
    Check the account and the lists of OUs and groups. A warning about a missing setting means you fill that setting
    in first.
@@ -335,8 +368,9 @@ the connector is *Online* with the account type `gmsa` or `service`.
 Copy and unpack the new bundle, then run in it:
 
 ```bash
-sha256sum -c campusvdi-<version>.tar.gz.sha256
-tar xzf campusvdi-<version>.tar.gz && cd campusvdi-<version>
+export VERSION=0.11.4             # the new release
+sha256sum -c "campusvdi-$VERSION.tar.gz.sha256"
+tar xzf "campusvdi-$VERSION.tar.gz" && cd "campusvdi-$VERSION"
 sudo ./upgrade.sh --check         # only verifies
 sudo ./upgrade.sh
 ```
@@ -625,6 +659,7 @@ backup on the **System** card of the dashboard.
 | Symptom | Cause / fix |
 |---|---|
 | Connector never shows as online | no 443 traffic to the portal; certificate not trusted (§4.1); code expired (24 h) or already used — create a new one; log: Event Viewer → Application → *CampusVDI Connector* |
+| `directory` check *Degraded*: clocks differ | the domain (usually the PDC emulator) or the portal server has no reliable time source. Compare on the connector host: `w32tm /stripchart /computer:<time server> /samples:3 /dataonly`. Small differences are compensated, more than 5 minutes stops the connector |
 | `401` / signature refused in the API log | connector host clock more than 5 minutes off |
 | Sign-in: "no permission" | user in no role group, or a wrong group DN in **Ustawienia → Grupy ról** (Role groups; case does not matter, commas and spaces do); without a working account use `setup-code` |
 | Wizard or `/api/health/ready` shows `Not configured: …` | the integration has incomplete values — fill in the keys named in the message and restart the services |

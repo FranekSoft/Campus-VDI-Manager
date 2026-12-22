@@ -275,7 +275,7 @@ a test account, lock and unlock its folder) and run the negative tests with anot
 
 ## 11. Rollback
 
-1. In the portal set `Storage:Provider` to `Fake`, or stop `api`/`worker`.
+1. In the portal set `Storage:Provider` to `None`, or stop `api`/`worker`.
 2. On TrueNAS: remove the key from the `svc-campusvdi` account, clear the sudo rule, delete the account.
 3. Delete `/mnt/STUDENT2/.admin` (student folders stay untouched).
 
