@@ -49,7 +49,7 @@ no internet access: everything is in the bundle.
 The images are public, no account needed:
 
 ```bash
-export VERSION=0.11.4
+export VERSION=0.11.5
 docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-api:$VERSION
 docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-worker:$VERSION
 docker pull ghcr.io/franeksoft/campus-vdi-manager/campusvdi-web:$VERSION
@@ -80,7 +80,7 @@ first) and to write `cert.pfx` for the portal, from this computer's certificate 
 `answers.env` and the certificate to the Linux server:
 
 ```powershell
-$Version = (Invoke-RestMethod https://api.github.com/repos/FranekSoft/Campus-VDI-Manager/releases/latest).tag_name.TrimStart('v')   # or a fixed release: '0.11.4'
+$Version = (Invoke-RestMethod https://api.github.com/repos/FranekSoft/Campus-VDI-Manager/releases/latest).tag_name.TrimStart('v')   # or a fixed release: '0.11.5'
 $Server  = 'admin@vdi-portal.example.edu'   # your SSH user on the portal server
 $Url     = "https://github.com/FranekSoft/Campus-VDI-Manager/releases/download/v$Version"
 $ProgressPreference = 'SilentlyContinue'
@@ -93,13 +93,13 @@ No `scp` on the Windows machine (Windows Server 2016)? WinSCP copies the same fi
 Then on the Linux server:
 
 ```bash
-export VERSION=0.11.4             # the release you copied
+export VERSION=0.11.5             # the release you copied
 sha256sum -c "campusvdi-$VERSION.tar.gz.sha256"
 tar xzf "campusvdi-$VERSION.tar.gz" && cd "campusvdi-$VERSION"
-cp ~/answers.env .                # next to install.sh
+cp ~/answers.env .                # next to campusvdi.sh
 [ -f ~/cert.pfx ] && install -m 600 ~/cert.pfx .    # the certificate, if you have it
-sudo ./install.sh --check         # verifies the bundle and the server, changes nothing
-sudo ./install.sh
+sudo ./campusvdi.sh install --check   # verifies the bundle and the server, changes nothing
+sudo ./campusvdi.sh install
 rm -f cert.pfx ~/cert.pfx         # it holds the private key; the portal has its own copy now
 ```
 
@@ -113,7 +113,9 @@ msiexec /i $Msi /qn SERVICEUSER='EXAMPLE\gmsa-cvdi$' JOINCODE='<join code>'
 
 Rights on the students' OU not granted in step 1, and rights on the groups of your profiles: download the AD delegation
 script from the portal, review it and run it on a domain controller. Upgrades:
-`sudo ./upgrade.sh` from a newer bundle — it backs up the database first.
+`sudo campusvdi upgrade` downloads and installs the newest release, `sudo ./campusvdi.sh upgrade` in an unpacked bundle
+installs that one; both back up the database first. The same command runs the portal: `sudo campusvdi status`, `stop`,
+`start`, `restart`, `logs`, `backup`, `restore`, `auto-backup on`, `auto-update on` (`sudo campusvdi help`).
 
 ## Documentation
 

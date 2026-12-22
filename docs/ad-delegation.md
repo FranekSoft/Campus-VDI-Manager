@@ -42,6 +42,7 @@ accounts or on groups other than those named in the profiles. The connector acco
 | List in the script | Parameter | Source in the portal |
 |---|---|---|
 | OUs for new accounts | `-OrganizationalUnit` | **Ustawienia → Zakładanie kont → Domyślna OU nowych kont** (Settings → Account creation → default OU, `Accounts:OrganizationalUnitDn`) and the **target OU** of every profile (**Kursy → Profile provisioningu**) |
+| OUs of taken-over accounts | `-OrganizationalUnit` | OUs and containers (e.g. `CN=Users`) of accounts taken over on **Konta → Konta w AD** (Accounts → Accounts in AD). The rights cover the whole OU, including accounts not taken over; accounts protected by AD (`adminCount = 1`) do not inherit them |
 | Groups | `-Group` | fixed and allowed additional groups of all provisioning profiles |
 | Cleanup OUs | `-CleanupOrganizationalUnit` | search bases of **enabled** policies (**Porządkowanie kont → Polityki**, Account cleanup → Policies) |
 | Moving / deleting accounts | `-CleanupDelete` | an enabled policy moves closed accounts or deletes them after the data stage |

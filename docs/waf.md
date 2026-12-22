@@ -10,7 +10,7 @@ client ──443─► waf (TLS, ModSecurity/CRS) ──HTTP──► web (SPA, 
 ## 1. Certificate
 
 Files: `deploy/certs/portal.crt` (server certificate + intermediates) and `deploy/certs/portal.key` (key without a
-passphrase), in `/opt/campusvdi`. `install.sh` installs the certificate you choose during installation
+passphrase), in `/opt/campusvdi`. The installer installs the certificate you choose during installation
 ([deployment-guide.md](deployment-guide.md) §3.2). To replace it later:
 
 ```bash
@@ -33,7 +33,7 @@ hence `sudo`.
 
 Delete the PFX file from the server once it is imported.
 
-A temporary self-signed certificate (only until the real one arrives) is option 3 of `install.sh`. Browsers show a
+A temporary self-signed certificate (only until the real one arrives) is option 3 of the installer. Browsers show a
 warning, and the connector host must trust it explicitly ([deployment-guide.md](deployment-guide.md) §4.1).
 
 ## 2. Settings (`.env`)

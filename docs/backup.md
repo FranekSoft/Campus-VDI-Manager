@@ -37,9 +37,9 @@ images (they come from the installation bundle).
 
 ```bash
 cd /opt/campusvdi
-sudo ./deploy/scripts/backup-db.sh                       # to /var/backups/campusvdi
-sudo ./deploy/scripts/backup-db.sh --dir /mnt/backup/cvdi --keep-daily 14
-sudo ./deploy/scripts/backup-db.sh --help                # all options
+sudo campusvdi backup                       # to /var/backups/campusvdi
+sudo campusvdi backup --dir /mnt/backup/cvdi --keep-daily 14
+sudo campusvdi backup --help                # all options
 ```
 
 Requirements: a running `db` container and an existing `api` container (the keys are copied through
@@ -50,12 +50,14 @@ runs at a time (`flock`).
 Exit codes: `0` success, `1` error (no backup), `2` invalid options or configuration, `3` the local backup exists but
 the remote copy failed.
 
-`upgrade.sh` makes the same kind of backup before every upgrade, with file names starting with `pre-upgrade-`
+An upgrade makes the same kind of backup before every upgrade, with file names starting with `pre-upgrade-`
 ([deployment-guide.md](deployment-guide.md) §5).
 
 ## 3. Schedule
 
 ### systemd (recommended)
+
+The short way: `sudo campusvdi auto-backup on --at 01:00` (from 0.11.5). It installs and enables the timer below.
 
 ```bash
 cd /opt/campusvdi
@@ -190,7 +192,7 @@ To go back after an upgrade, restore the `pre-upgrade-…` backup the same way, 
 
 1. A new Ubuntu VM with Docker as in [deployment-guide.md](deployment-guide.md) §3.1.
 2. The portal **in the same or a newer version** than the backup (`portalVersion` in the manifest;
-   `restore-db.sh --verify-only` shows it): unpack the installation bundle and install it (`sudo ./install.sh`,
+   `restore-db.sh --verify-only` shows it): unpack the installation bundle and install it (`sudo ./campusvdi.sh install`,
    [deployment-guide.md](deployment-guide.md) §3.2).
 3. Copy the backup file and the decryption key to the server (e.g. `scp`), then:
 

@@ -10,7 +10,7 @@ portal (**Connectory → Uprawnienia w AD**, Connectors → AD permissions, §3.
 
 ## 1. Where to get the MSI
 
-- **From the portal:** the installation bundle contains the MSI and `install.sh` puts it into the package directory
+- **From the portal:** the installation bundle contains the MSI and the installer puts it into the package directory
   (`/opt/campusvdi/deploy/packages/ad-connector/win-x64/<version>/`). Download it from **Agenci** (Agents) or
   **Connectory → Instalator** (Connectors → Installer); this needs the `connectors.manage` permission (Admin). Before
   sending the file the portal computes its SHA-256 and compares it with the manifest; on a mismatch it refuses the
@@ -32,7 +32,7 @@ as a new MSI version (upgrade as in §4).
 
 - Windows Server 2016 or later, x64, member of the domain; installation with administrator rights.
 - Outbound HTTPS 443 to the portal.
-- A join code `CVDC1.…` from the portal (single use, valid 24 hours). `install.sh` writes the first one to
+- A join code `CVDC1.…` from the portal (single use, valid 24 hours). The installer writes the first one to
   `/opt/campusvdi/connector-join-code.txt`; later ones come from **Connectory**.
 - A service account — **one of**:
   - **gMSA** (recommended): `EXAMPLE\gmsa-cvdi$`, installed on the host (`Install-ADServiceAccount gmsa-cvdi$`,
@@ -157,6 +157,9 @@ msiexec /i campusvdi-connector-<version>-win-x64.msi /qn SERVICEUSER="EXAMPLE\gm
 # classic account (the password is needed to re-create the service)
 msiexec /i campusvdi-connector-<version>-win-x64.msi /qn SERVICEUSER="EXAMPLE\svc-campusvdi-conn" SERVICEPASSWORD="…"
 ```
+
+The service starts by itself after the installation. After an upgrade or restart of the **portal**, the connector
+(≥ 1.4.4) reconnects within 30 s — no restart is needed.
 
 Installing an older version over a newer one is blocked. New MSI versions reach the portal with a new bundle or
 `fetch-packages.sh` ([deployment-guide.md](deployment-guide.md) §6).
