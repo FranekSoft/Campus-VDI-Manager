@@ -21,9 +21,9 @@ each in the exact version listed in the image's package database).
 | Image | What | Main licence | Base system | Labels |
 |---|---|---|---|---|
 | `ghcr.io/franeksoft/campus-vdi-manager/campusvdi-storage-agent:0.1.7` | not determined | MIT | Ubuntu 24.04.5 LTS | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager |
-| `campusvdi-release/campusvdi-api:0.11.1` | CampusVDI Manager API (this product) | see LICENSE | Ubuntu 24.04.5 LTS | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager, version: 0.11.1 |
-| `campusvdi-release/campusvdi-worker:0.11.1` | CampusVDI Manager worker (this product) | see LICENSE | Ubuntu 24.04.5 LTS | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager, version: 0.11.1 |
-| `campusvdi-release/campusvdi-web:0.11.1` | CampusVDI Manager web console on nginx (this product) | see LICENSE; nginx BSD-2-Clause | Alpine Linux v3.24 | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager, version: 0.11.1 |
+| `campusvdi-release/campusvdi-api:0.11.2` | CampusVDI Manager API (this product) | see LICENSE | Ubuntu 24.04.5 LTS | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager, version: 0.11.2 |
+| `campusvdi-release/campusvdi-worker:0.11.2` | CampusVDI Manager worker (this product) | see LICENSE | Ubuntu 24.04.5 LTS | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager, version: 0.11.2 |
+| `campusvdi-release/campusvdi-web:0.11.2` | CampusVDI Manager web console on nginx (this product) | see LICENSE; nginx BSD-2-Clause | Alpine Linux v3.24 | licenses: MIT, source: https://github.com/FranekSoft/Campus-VDI-Manager, version: 0.11.2 |
 | `owasp/modsecurity-crs:4-nginx-alpine-202612181212` | nginx with ModSecurity v3 and the OWASP Core Rule Set | Apache-2.0 (ModSecurity, OWASP CRS), BSD-2-Clause (nginx) | Alpine Linux v3.24 | licenses: Apache-2.0, source: https://github.com/coreruleset/modsecurity-crs-docker, version: 1.30.9-alpine |
 | `postgres:18-alpine` | PostgreSQL database server | PostgreSQL | Alpine Linux v3.25 | none |
 
