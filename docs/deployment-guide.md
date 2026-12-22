@@ -178,7 +178,7 @@ No `scp` on the Windows machine (Windows Server 2016)? WinSCP copies the same fi
 Then on the server:
 
 ```bash
-export VERSION=0.11.6             # the release you copied
+export VERSION=0.11.7             # the release you copied
 sha256sum -c "campusvdi-$VERSION.tar.gz.sha256"
 tar xzf "campusvdi-$VERSION.tar.gz" && cd "campusvdi-$VERSION"
 cp ~/answers.env .                # next to campusvdi.sh
@@ -368,7 +368,7 @@ the connector is *Online* with the account type `gmsa` or `service`.
 Copy and unpack the new bundle, then run in it:
 
 ```bash
-export VERSION=0.11.6             # the new release
+export VERSION=0.11.7             # the new release
 sha256sum -c "campusvdi-$VERSION.tar.gz.sha256"
 tar xzf "campusvdi-$VERSION.tar.gz" && cd "campusvdi-$VERSION"
 sudo ./campusvdi.sh upgrade --check   # only verifies

@@ -167,7 +167,7 @@ errors also go to the Application log (source *CampusVDI Storage Agent*). The in
 
 ## 6. Upgrade and uninstall
 
-- **Upgrade:** run the newer MSI (without `JOINCODE`). Identity, settings and rights stay; the installer refuses a lower
+- **Upgrade:** the portal has the complete command (Agents → *Agents to update*); run the newer MSI (without `JOINCODE`). Identity, settings and rights stay; the installer refuses a lower
   version. Properties (`SCANROOTS` etc.) given during an upgrade replace the previous ones.
 - **After a portal upgrade** the agent (≥ 0.2.2) reconnects by itself within 30 s; no service restart is needed.
 - **Changing the folder list** without an upgrade: edit `ScanRoots` in the registry (REG_MULTI_SZ) and run

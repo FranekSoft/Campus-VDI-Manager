@@ -147,6 +147,10 @@ Full description and the list of rules: [ad-delegation.md](ad-delegation.md) §3
 
 ## 4. Upgrade
 
+The easiest way: portal → **Agents** → *Agents to update* — the file and a complete command for every agent that runs an
+older version (portal 0.11.7 or newer). The service account is filled in; the password of a
+classic account is asked for. By hand:
+
 A new MSI installs over the old one (major upgrade): the old version is removed, the new one installed. The
 connector's identity (`identity.json`, certificate and DPAPI-protected key) in `%ProgramData%` **stays**, so no new
 registration and no `JOINCODE` are needed.
