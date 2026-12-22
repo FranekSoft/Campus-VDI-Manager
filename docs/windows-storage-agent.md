@@ -7,7 +7,8 @@ Redirection, home folders). Instead of the connector scanning the server over SM
 - user folders: size, number of files, owner, last write (`folder.usage`), including folders that only the user has
   rights to.
 
-The agent **only reads**. It does not delete, move or archive files and does not set NTFS or FSRM quotas.
+By default the agent **only reads**. It can archive and delete user folders only after the administrator of this server
+allowed it (`ENABLECLEANUP=1`, §4.1). It does not set NTFS or FSRM quotas.
 
 Use it as the source for the storage-usage report and free-space monitoring
 ([deployment-guide.md](deployment-guide.md) §10.2 and §14) when you do not want to put the connector account into
@@ -27,7 +28,9 @@ The installer creates the service account itself: the virtual account **`NT SERV
 account, gMSA or password is needed. The installer grants this account only two local rights:
 
 - `SeServiceLogonRight` (log on as a service),
-- `SeBackupPrivilege` (*Back up files and directories*) — lets it read folder sizes and owners regardless of their ACLs.
+- `SeBackupPrivilege` (*Back up files and directories*) — lets it read folder sizes and owners regardless of their ACLs,
+- only with `ENABLECLEANUP=1`: `SeRestorePrivilege` (*Restore files and directories*) — lets it move and delete folders
+  regardless of their ACLs.
 
 At start the agent enables `SeBackupPrivilege` and **removes every other privilege from its token** (only
 `SeChangeNotifyPrivilege` remains). The account is not a member of Administrators or Backup Operators. The agent
@@ -69,6 +72,8 @@ msiexec /i campusvdi-storage-agent-windows-<version>-win-x64.msi /qn /l*v C:\Tem
 | `JOINCODE` | the code from the portal (required at the first installation; not written to the MSI log) |
 | `SCANROOTS` | allow-list of **local** folders that contain the user folders, separated by `;`. The agent scans only the direct subfolders of these folders and refuses any other path. An entry `D:\Data\RF|\\fs01-alias\RF$` states explicitly the UNC path under which the folder appears in the portal |
 | `SERVERNAME` | server name used in UNC paths (default: the computer name), e.g. the DNS alias users connect to |
+| `ENABLECLEANUP` | `1` = the portal may archive and delete the folders below `SCANROOTS` (§4.1); `0` = takes the consent back. Omitted = unchanged; at the first installation: no consent |
+| `ARCHIVEROOTS` | existing archive folders separated by `;`, one per volume with user folders, outside the `SCANROOTS` folders, e.g. `D:\_Archive`. Without them only deleting works |
 | `PORTALCA` | full path of a PEM file with the CA of the portal certificate, when Windows does not trust it. The service account must be able to read it (e.g. `C:\ProgramData\CampusVDI\StorageAgent\portal-ca.pem`) |
 
 The UNC path of a folder is built from the deepest SMB share that contains it (`D:\Data\RedirectedFolders` in the share
@@ -110,8 +115,32 @@ the provider.
 A TrueNAS server can be read in the same report: connect a TrueNAS storage agent and turn on
 `StorageUsage:IncludeTrueNas` (no restart needed). The report shows the resource of every folder and totals per resource.
 
-The data stage of account cleanup (archive / delete) is **not available** with `WindowsAgent` — the agent only reads.
-For the data stage use `WindowsFileServer` (the connector).
+### 4.1 Archiving and deleting folders (agent ≥ 0.3.0)
+
+Off by default. The consent is given on the file server, in PowerShell as administrator:
+
+```powershell
+New-Item -ItemType Directory -Force D:\_Archive
+```
+
+```powershell
+msiexec /i campusvdi-storage-agent-windows-<version>-win-x64.msi /qn /l*v C:\Temp\cvdi-agent-install.log ENABLECLEANUP=1 ARCHIVEROOTS="D:\_Archive"
+```
+
+If the version of this MSI is **already installed**, add `REINSTALL=ALL` — otherwise the service is not restarted and the
+consent does not take effect. The same command with `ENABLECLEANUP=0` takes it back. The archive folder must be on the **same volume** as the user
+folders; let only administrators access it. Archiving frees no space, only deleting does.
+
+In the portal:
+
+- turn on **Ustawienia → Porządkowanie kont** (Settings → Account clean-up, `Cleanup:Enabled`),
+- a single folder: **Katalogi → Wszystkie zasoby** (Folders → All resources) → archive or delete icon → type the folder name.
+  The account must be disabled in AD or no longer exist. The portal works in the background and checks the account once
+  more right before the change,
+- many accounts: a campaign in **Porządkowanie** (Clean-up) with a data stage. Folders may lie on different servers; the dry
+  run shows the accounts that will be skipped because one of their resources does not allow clean-up.
+
+The portal cannot restore deleted data. Check the backup of the file server before the first use.
 
 ## 5. Diagnostics
 
@@ -132,6 +161,8 @@ errors also go to the Application log (source *CampusVDI Storage Agent*). The in
 | the agent does not appear in the portal | no HTTPS 443 to the portal, certificate not trusted (`PORTALCA`), code expired or of another kind (`kind_mismatch` in the audit log) |
 | `fileserver.backupPrivilege` = error | a GPO overwrote the right (§1), or the service was not restarted |
 | folder on the list: access denied | folder outside `SCANROOTS`, a typo, volume unavailable |
+| `cleanup_not_allowed` in the portal | no consent: `ENABLECLEANUP=1` (§4.1), or an agent older than 0.3.0 |
+| `fileserver.restorePrivilege` = error | a GPO overwrote the right *Restore files and directories* — as with `SeBackupPrivilege` (§1) |
 | folder "failed" in the portal while the agent works | `StorageUsage:Roots` does not match the agent's `fileserver.root.N` (different share or server name) |
 
 ## 6. Upgrade and uninstall
@@ -141,7 +172,7 @@ errors also go to the Application log (source *CampusVDI Storage Agent*). The in
 - **After a portal upgrade** the agent (≥ 0.2.2) reconnects by itself within 30 s; no service restart is needed.
 - **Changing the folder list** without an upgrade: edit `ScanRoots` in the registry (REG_MULTI_SZ) and run
   `Restart-Service CampusVdiStorageAgent`.
-- **Uninstall** (*Programs and Features* or `msiexec /x`): removes the service and the program and **revokes** both
+- **Uninstall** (*Programs and Features* or `msiexec /x`): removes the service and the program and **revokes** the
   rights of the service account. The data folder (identity, logs) and the registry key stay — a reinstall comes back as
   the same agent. To remove the agent completely, also delete `%ProgramData%\CampusVDI\StorageAgent`,
   `HKLM\SOFTWARE\CampusVDI\StorageAgent` and the entry in **Agenci**.
